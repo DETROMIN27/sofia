@@ -1,0 +1,192 @@
+/* Основні налаштування */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #ccefff, #e0ffe6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    animation: bgAnimation 20s ease-in-out infinite alternate;
+    overflow-x: hidden;
+}
+
+/* Контейнер */
+.container {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    padding: 50px;
+    max-width: 700px;
+    width: 95%;
+    text-align: left;
+    animation: fadeIn 2s ease-out;
+    backdrop-filter: blur(10px);
+}
+
+/* Заголовки */
+header h1 {
+    font-size: 3em;
+    margin-bottom: 0.2em;
+    color: #ff77a9;
+    text-align: center;
+    animation: floatText 4s ease-in-out infinite;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+header p {
+    font-size: 1.3em;
+    color: #77cfff;
+    text-align: center;
+    margin-top: 0;
+}
+
+/* Секції */
+
+/* Потужна анімація заголовків */
+.info h2 {
+    font-size: 2em;
+    text-align: center;
+    color: #ff77a9;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: floatPulse 4s ease-in-out infinite,
+               gradientShift 6s ease-in-out infinite,
+               subtleSwing 5s ease-in-out infinite;
+}
+
+/* Плавне пульсування */
+@keyframes floatPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+/* Легке коливання вгору-вниз */
+@keyframes subtleSwing {
+    0%, 100% { transform: translateY(0) scale(1); }
+    25% { transform: translateY(-5px) scale(1.02); }
+    50% { transform: translateY(5px) scale(1.05); }
+    75% { transform: translateY(-3px) scale(1.03); }
+}
+
+
+
+.info h2 {
+    color: #ff77a9;
+    margin-top: 30px;
+    font-size: 2em;
+    position: relative;
+    text-align: center;
+}
+
+.info h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: #77cfff;
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* Потужна анімація заголовку h1 */
+header h1 {
+    font-size: 3em;
+    color: #ff77a9;
+    text-align: center;
+    text-shadow: 0 5px 20px rgba(255,119,169,0.4);
+    background: linear-gradient(90deg, #ff77a9, #77cfff, #ffbb77);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: h1FloatPulse 4s ease-in-out infinite,
+               h1GradientShift 6s ease-in-out infinite,
+               h1Swing 5s ease-in-out infinite;
+}
+
+/* Плавне пульсування */
+@keyframes h1FloatPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Легке коливання вгору-вниз */
+@keyframes h1Swing {
+    0%, 100% { transform: translateY(0) scale(1); }
+    25% { transform: translateY(-7px) scale(1.05); }
+    50% { transform: translateY(7px) scale(1.1); }
+    75% { transform: translateY(-4px) scale(1.08); }
+}
+
+
+
+
+.info ul {
+    list-style-type: circle;
+    padding-left: 40px;
+    margin-top: 10px;
+}
+
+.info ul li {
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeInUp 1.5s forwards;
+    animation-delay: calc(var(--li-index) * 0.2s);
+}
+
+.info ul li ul li {
+    list-style-type: square;
+    margin-left: 20px;
+}
+
+/* Кнопки */
+.button {
+    display: inline-block;
+    padding: 12px 30px;
+    margin-top: 20px;
+    font-size: 1.1em;
+    color: #ff77a9;
+    border: 2px solid #ff77a9;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(5px);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.button:hover {
+    background: rgba(255,119,169,0.2);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(255,119,169,0.4);
+    transform: translateY(-3px);
+}
+
+/* Footer */
+footer {
+    margin-top: 40px;
+    font-size: 1em;
+    text-align: center;
+    color: #777;
+}
+
+
+
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(-30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatText {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
